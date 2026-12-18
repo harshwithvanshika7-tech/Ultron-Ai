@@ -1,0 +1,6 @@
+{
+  "name": "Ultron",
+  "description": "Multilingual personal AI assistant with voice interaction, multi-step task planning, smart notifications, and user-controlled memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,189 @@
+:root {
+  --bg-obsidian: #04070d;
+  --bg-navy: #0a1120;
+  --surface: #101a30;
+  --electric: #00d4ff;
+  --emerald: #10d990;
+  --crimson: #ff4d6a;
+  --text: #edf4ff;
+  --muted: #93a8c8;
+  --border: #1f3256;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: radial-gradient(circle at top, var(--bg-navy), var(--bg-obsidian));
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hud-header h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: 2px;
+  color: var(--electric);
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.hud-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 12px 16px;
+  gap: 12px;
+}
+
+.orb-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.orb {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 2px solid var(--electric);
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.35);
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.orb.listening {
+  border-color: var(--emerald);
+  box-shadow: 0 0 28px rgba(16, 217, 144, 0.5);
+  transform: scale(1.04);
+}
+
+.orb.speaking {
+  border-color: var(--electric);
+  box-shadow: 0 0 32px rgba(0, 212, 255, 0.6);
+}
+
+.orb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.status-pill {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: var(--electric);
+}
+
+.voice-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.chat-log {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+}
+
+.msg {
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  line-height: 1.45;
+  font-size: 0.95rem;
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: rgba(0, 212, 255, 0.14);
+  border-color: rgba(0, 212, 255, 0.45);
+}
+
+.msg.ultron {
+  align-self: flex-start;
+}
+
+.command-bar {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--bg-navy);
+  border-top: 1px solid var(--border);
+}
+
+.command-bar input {
+  flex: 1;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-obsidian);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+button {
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--electric);
+  color: var(--bg-obsidian);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-danger {
+  background: var(--crimson);
+  color: var(--text);
+}
+
+.hidden {
+  display: none;
+}
